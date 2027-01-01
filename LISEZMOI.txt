@@ -1,0 +1,3 @@
+Badwars
+Lancer en local : python server.py puis ouvrir http://localhost:8000
+En ligne (Render): Start command = python server.py ; variable LLM_API_KEY = votre cle.
