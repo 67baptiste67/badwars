@@ -1,0 +1,23 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Badwars</title><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#4f46e5">
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#f5f3ff;color:#1e1b4b}main{max-width:560px;margin:auto;padding:20px}
+h1{margin:0}textarea{width:100%;box-sizing:border-box;font-size:16px;padding:12px;border-radius:12px;border:1px solid #c4b5fd}
+button{width:100%;padding:14px;font-size:17px;border:0;border-radius:12px;background:#4f46e5;color:#fff;margin:10px 0}
+.c{background:#fff;border-radius:12px;padding:12px;margin:10px 0}.c b{display:block;margin-bottom:4px}.c button{background:#e0e7ff;color:#3730a3;padding:8px;font-size:14px;margin:6px 0 0}
+small{color:#6b7280}</style></head><body><main><h1>Badwars</h1><p>Écrivez sans filtre. Badwars transforme la colère en message bienveillant.</p>
+<textarea id="t" rows="5" placeholder="Dis ce que tu penses vraiment, ici rien n'est envoyé..."></textarea>
+<button id="b">Transformer</button><div id="o"></div>
+<small>Le texte n'est pas conservé. L'IA suggère, c'est vous qui décidez d'envoyer.</small></main>
+<script>
+const o=document.getElementById("o");
+document.getElementById("b").onclick=async()=>{const t=document.getElementById("t").value.trim();if(!t)return;
+o.textContent="Un instant...";
+try{const r=await fetch("/",{method:"POST",body:JSON.stringify({text:t})});const d=await r.json();o.textContent="";
+const e=document.createElement("p");e.textContent="Émotion détectée : "+d.emotion;o.appendChild(e);
+[["Doux","doux"],["Neutre","neutre"],["Ferme mais respectueux","ferme"]].forEach(([n,k])=>{
+const c=document.createElement("div");c.className="c";const h=document.createElement("b");h.textContent=n;
+const p=document.createElement("span");p.textContent=d[k];const cb=document.createElement("button");cb.textContent="Copier";
+cb.onclick=()=>{navigator.clipboard.writeText(d[k]);cb.textContent="Copié !"};c.append(h,p,cb);o.appendChild(c);});
+}catch(x){o.textContent="Erreur, réessayez."}};
+if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js");
+</script></body></html>
